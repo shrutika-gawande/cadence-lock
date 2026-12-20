@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CadenceLock: keystroke rhythm authenticator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>CadenceLock</h1>
+    <p id="lead">Your passphrase is the key. Your rhythm is the lock.</p>
+  </header>
+
+  <section aria-labelledby="stage-title" class="panel">
+    <h2 id="stage-title">Enroll your rhythm</h2>
+    <p id="stage-help">Type a passphrase (at least 6 characters), then press Enter. Repeat it 3 times, identically.</p>
+    <form id="form" autocomplete="off">
+      <label for="pass">Passphrase</label>
+      <input id="pass" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="stage-help">
+      <div class="row">
+        <button type="submit" id="submit">Submit attempt</button>
+        <button type="button" id="reset" class="ghost">Reset profile</button>
+      </div>
+    </form>
+    <ol id="steps" class="steps" aria-label="Enrollment progress"><li></li><li></li><li></li></ol>
+  </section>
+
+  <section aria-labelledby="tune-title" class="panel" id="tune">
+    <h2 id="tune-title">Strictness</h2>
+    <div class="row">
+      <label for="tol">Tolerance <output id="tolOut" for="tol">50%</output></label>
+      <input id="tol" type="range" min="20" max="100" value="50" step="5">
+    </div>
+    <label class="check"><input id="norm" type="checkbox"> Normalized rhythm mode (ignore overall speed)</label>
+  </section>
+
+  <section aria-labelledby="bars-title" class="panel">
+    <h2 id="bars-title">Cadence</h2>
+    <p class="legend"><i class="sw exp"></i>Expected <i class="sw ok"></i>Close match <i class="sw bad"></i>Off beat</p>
+    <div id="bars" class="bars" role="img" aria-label="Expected versus actual timing between keys"></div>
+  </section>
+
+  <section aria-labelledby="res-title" class="panel">
+    <h2 id="res-title">Result</h2>
+    <output id="result" role="status" aria-live="polite" class="result idle">Waiting for an attempt.</output>
+    <h3>Last 5 attempts</h3>
+    <ul id="history" class="history"><li class="none">No attempts yet.</li></ul>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
