@@ -25,3 +25,6 @@ Type 5 letters, Backspace twice, then hold Shift for a capital letter: where do 
 Saved gap 200 ms, typed 300 ms: what score, and what does the slider change?
 
 In `gapScore()` with the default tolerance 50%: `allowed = max(200 * 0.5, 30) = 100`, error = 100 ms, `score = 1 - 100 / (2 * 100) = 0.5`, so **50%** for that gap. The slider sets `tolerance` and therefore `allowed`: at 100% it is `1 - 100/400 = 75%`, at 20% it is `allowed = 40` and the score clamps to **0%**. The overall result is the mean of all gap scores, and the pass mark stays at 70%.
+
+<img width="925" height="737" alt="image" src="https://github.com/user-attachments/assets/a6d9c05b-2f0a-4f3b-b963-26f2efa6a083" />
+<img width="905" height="862" alt="image" src="https://github.com/user-attachments/assets/ef683bd3-234e-4b45-9543-aca98999b3c8" />
